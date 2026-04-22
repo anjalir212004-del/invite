@@ -1,0 +1,786 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Illusion of Connections — Official Trailer</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700;900&family=Share+Tech+Mono&family=Rajdhani:wght@300;400;600&family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+
+body {
+  background: #000;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  font-family: 'Share Tech Mono', monospace;
+  overflow: hidden;
+}
+
+/* ── STAGE ── */
+#stage {
+  position: relative;
+  width: 854px;
+  height: 480px;
+  background: #000;
+  overflow: hidden;
+  cursor: pointer;
+}
+
+canvas#particles { position:absolute; inset:0; z-index:1; }
+
+/* ── ALL SCENES ── */
+.scene {
+  position: absolute;
+  inset: 0;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 5;
+}
+.scene.active { display: flex; }
+
+/* ══════════════════════════════
+   SCENE 1 — OPENING SILENCE
+══════════════════════════════ */
+#s1 { background: #000; flex-direction: column; }
+#s1-dot {
+  width: 10px; height: 10px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0 20px #fff, 0 0 60px rgba(255,255,255,0.4);
+  animation: heartbeat 0.8s ease-in-out infinite;
+}
+@keyframes heartbeat {
+  0%,100%{ transform: scale(1); opacity:1; }
+  50%    { transform: scale(1.8); opacity:0.6; }
+}
+#s1-globe {
+  position:absolute;
+  width:180px; height:180px;
+  border-radius:50%;
+  border: 1px solid rgba(255,255,255,0.08);
+  box-shadow: 0 0 60px rgba(0,120,255,0.15);
+  animation: globePulse 2s ease-in-out infinite;
+}
+@keyframes globePulse {
+  0%,100%{ opacity:0.15; transform:scale(1); }
+  50%    { opacity:0.3; transform:scale(1.03); }
+}
+#s1-noise {
+  position:absolute; inset:0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+  opacity:0.5; pointer-events:none;
+  animation: noiseAnim 0.15s steps(1) infinite;
+}
+@keyframes noiseAnim { 0%{opacity:0.5} 50%{opacity:0.3} 100%{opacity:0.5} }
+
+/* ══════════════════════════════
+   SCENE 2 — ILLUSION OF TRUST
+══════════════════════════════ */
+#s2 { background: #000; flex-direction:column; }
+.browser-window {
+  width: 520px;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 0 80px rgba(0,150,255,0.2), 0 0 4px rgba(255,255,255,0.1);
+  animation: browserReveal 0.8s ease-out forwards;
+}
+@keyframes browserReveal {
+  from { opacity:0; transform: scale(0.9) translateY(20px); }
+  to   { opacity:1; transform: scale(1) translateY(0); }
+}
+.browser-bar {
+  background: #1a1a2e;
+  padding: 10px 14px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.dot-red   { width:10px;height:10px;border-radius:50%;background:#ff5f57; }
+.dot-yellow{ width:10px;height:10px;border-radius:50%;background:#febc2e; }
+.dot-green { width:10px;height:10px;border-radius:50%;background:#28c840; }
+.url-bar {
+  flex:1;
+  background: #0d1117;
+  border-radius:4px;
+  padding: 4px 12px;
+  color: #7dcfff;
+  font-family:'Share Tech Mono',monospace;
+  font-size: 13px;
+  letter-spacing:1px;
+  overflow:hidden;
+  white-space:nowrap;
+}
+.browser-body {
+  background: #ffffff;
+  height: 200px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:14px;
+  position:relative;
+}
+.site-logo {
+  font-family:'Cinzel',serif;
+  font-size:22px;
+  color:#1a3a6e;
+  font-weight:700;
+}
+.site-form {
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+  width:260px;
+}
+.site-input {
+  padding:8px 12px;
+  border:1px solid #ddd;
+  border-radius:4px;
+  font-size:13px;
+  color:#333;
+  font-family:'Share Tech Mono',monospace;
+}
+.site-btn {
+  padding:8px;
+  background:#1a3a6e;
+  color:#fff;
+  border:none;
+  border-radius:4px;
+  font-size:12px;
+  letter-spacing:2px;
+  font-family:'Share Tech Mono',monospace;
+}
+.lock-icon {
+  position:absolute;
+  top:10px; right:14px;
+  color:#28c840;
+  font-size:18px;
+}
+
+/* ══════════════════════════════
+   SCENE 3 — DNS WEB REVEAL
+══════════════════════════════ */
+#s3 { background: #000; flex-direction:column; }
+#dnsCanvas { position:absolute; inset:0; z-index:1; }
+.dns-text-overlay {
+  position:relative; z-index:10;
+  text-align:center;
+  bottom:30px;
+}
+.dns-letters {
+  font-family:'Orbitron',monospace;
+  font-size:64px;
+  font-weight:900;
+  color: #fff;
+  letter-spacing:16px;
+  text-shadow: 0 0 30px rgba(0,200,255,0.8), 0 0 60px rgba(0,200,255,0.4);
+}
+.dns-sub {
+  font-family:'Share Tech Mono',monospace;
+  font-size:13px;
+  color:rgba(0,200,255,0.7);
+  letter-spacing:8px;
+  margin-top:8px;
+}
+
+/* ══════════════════════════════
+   SCENE 4 — THE SHADOW
+══════════════════════════════ */
+#s4 { background: #000; flex-direction:column; }
+.hacker-silhouette {
+  position:relative;
+  width:320px;
+  height:340px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+}
+.hacker-body {
+  position:absolute;
+  bottom:0;
+  width:120px; height:240px;
+  background: linear-gradient(180deg, #1a1a1a, #000);
+  clip-path: polygon(30% 0%, 70% 0%, 90% 100%, 10% 100%);
+  box-shadow: 0 0 60px rgba(0,100,255,0.2);
+}
+.hacker-head {
+  position:absolute;
+  top:10px;
+  width:70px; height:80px;
+  background: #111;
+  border-radius:50% 50% 45% 45%;
+  box-shadow: 0 0 30px rgba(0,100,255,0.3);
+}
+.monitor-grid {
+  position:absolute;
+  top:60px;
+  display:grid;
+  grid-template-columns: repeat(3,1fr);
+  gap:6px;
+  width:320px;
+}
+.monitor {
+  width:96px; height:64px;
+  background: #0a0a0a;
+  border:1px solid rgba(0,255,80,0.3);
+  border-radius:3px;
+  overflow:hidden;
+  position:relative;
+  font-family:'Share Tech Mono',monospace;
+  font-size:5px;
+  color:#00ff50;
+  padding:4px;
+  line-height:1.6;
+}
+.monitor::before {
+  content:'';
+  position:absolute; inset:0;
+  background: linear-gradient(to bottom, rgba(0,255,80,0.03) 50%, transparent 50%);
+  background-size: 100% 4px;
+  pointer-events:none;
+}
+.hand-reach {
+  position:absolute;
+  bottom:38px; right:80px;
+  width:60px; height:14px;
+  background:rgba(30,30,30,0.9);
+  border-radius:0 6px 6px 0;
+  animation: handReach 3s ease-in-out infinite;
+  transform-origin: left center;
+}
+@keyframes handReach {
+  0%,100%{ transform: translateX(0); }
+  50%    { transform: translateX(12px); }
+}
+.blue-glow-bg {
+  position:absolute; inset:0;
+  background: radial-gradient(ellipse at center bottom, rgba(0,80,200,0.15), transparent 70%);
+}
+
+/* ══════════════════════════════
+   SCENE 5 — GLITCH REALITY
+══════════════════════════════ */
+#s5 { background:#000; flex-direction:column; }
+#s5 .browser-window { animation: glitchBrowser 0.3s steps(1) infinite; }
+@keyframes glitchBrowser {
+  0%  { transform: translate(0,0) skewX(0deg); filter:none; }
+  10% { transform: translate(-3px,1px) skewX(-1deg); filter:hue-rotate(30deg) saturate(2); }
+  20% { transform: translate(3px,-1px) skewX(1deg); filter:hue-rotate(-30deg); }
+  30% { transform: translate(0,0); filter:none; }
+  70% { transform: translate(0,0); filter:none; }
+  80% { transform: translate(2px,2px) skewX(0.5deg); filter:brightness(1.5) contrast(1.2); }
+  90% { transform: translate(-2px,-2px); filter:invert(0.05); }
+  100%{ transform: translate(0,0); filter:none; }
+}
+.url-morph {
+  color: #ff2d55 !important;
+  animation: urlGlitch 0.2s steps(1) infinite;
+}
+@keyframes urlGlitch {
+  0%  { content:'www.yourbank.com'; color:#7dcfff; }
+  30% { color:#ff2d55; text-shadow:2px 0 red,-2px 0 cyan; }
+  60% { color:#ff6b6b; }
+  100%{ color:#ff2d55; }
+}
+.morph-url {
+  font-family:'Share Tech Mono',monospace;
+  font-size:12px;
+  animation: morphText 0.4s steps(1) infinite;
+}
+@keyframes morphText {
+  0%  { color:#7dcfff; text-shadow:none; }
+  25% { color:#fff; text-shadow:2px 0 #f00,-2px 0 #0ff; }
+  50% { color:#ff2d55; text-shadow:none; }
+  75% { color:#fff; text-shadow:-2px 0 #f00,2px 0 #0ff; }
+  100%{ color:#ff2d55; }
+}
+.evil-overlay {
+  position:absolute;
+  inset:0;
+  background:rgba(255,0,50,0.04);
+  animation: evilFlicker 0.5s steps(1) infinite;
+  pointer-events:none; z-index:20;
+}
+@keyframes evilFlicker {
+  0%,100%{ opacity:0; }
+  25%    { opacity:1; }
+  50%    { opacity:0; }
+  75%    { opacity:0.5; }
+}
+.hacker-smile {
+  position:absolute;
+  right:80px; bottom:60px;
+  font-size:48px;
+  animation: smilePulse 2s ease-in-out infinite;
+  filter: drop-shadow(0 0 10px rgba(255,0,50,0.6));
+}
+@keyframes smilePulse {
+  0%,100%{ opacity:0.6; transform:scale(1); }
+  50%    { opacity:1; transform:scale(1.1); }
+}
+
+/* ══════════════════════════════
+   SCENE 6 — GRAND INVITATION
+══════════════════════════════ */
+#s6 {
+  background: radial-gradient(ellipse at center, #050d1a, #000);
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+}
+.ceremony-hall {
+  position:absolute; inset:0;
+  background:
+    linear-gradient(to top, rgba(0,80,200,0.05), transparent 40%),
+    linear-gradient(to bottom, rgba(0,80,200,0.03), transparent 40%);
+}
+.torch {
+  position:absolute;
+  bottom:20px;
+  width:6px; height:50px;
+  background:linear-gradient(to top,#001,#004080);
+}
+.torch::after {
+  content:'🔥'; position:absolute; top:-20px; left:-6px; font-size:16px;
+  animation: flameDance 0.5s ease-in-out infinite alternate;
+}
+@keyframes flameDance { from{transform:scaleX(1)} to{transform:scaleX(1.2) translateY(-2px)} }
+.torch-l { left:40px; }
+.torch-r { right:40px; }
+.scroll-container {
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:0;
+  z-index:10;
+}
+.scroll-title {
+  font-family:'Cinzel',serif;
+  font-size:11px;
+  color:rgba(201,162,39,0.5);
+  letter-spacing:6px;
+  margin-bottom:18px;
+  text-transform:uppercase;
+}
+.name-entry {
+  font-family:'Cinzel',serif;
+  font-size:17px;
+  color:#c9a227;
+  letter-spacing:3px;
+  text-align:center;
+  padding:5px 0;
+  text-shadow: 0 0 20px rgba(201,162,39,0.6);
+  opacity:0;
+  transform:translateY(8px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+  min-height:32px;
+  line-height:1.6;
+}
+.name-entry.visible {
+  opacity:1;
+  transform:translateY(0);
+}
+.name-entry.dimmed {
+  opacity:0.25;
+  transition: opacity 0.8s ease;
+}
+.name-role {
+  font-family:'Share Tech Mono',monospace;
+  font-size:9px;
+  color:rgba(201,162,39,0.4);
+  letter-spacing:4px;
+  display:block;
+}
+.name-value {
+  font-size:17px;
+  display:block;
+}
+.gold-line {
+  width:200px; height:1px;
+  background:linear-gradient(90deg,transparent,rgba(201,162,39,0.4),transparent);
+  margin:6px 0;
+}
+
+/* ══════════════════════════════
+   SCENE 7 — TITLE SLAM
+══════════════════════════════ */
+#s7 {
+  background:#000;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+}
+#crackCanvas { position:absolute; inset:0; z-index:2; }
+.title-slam {
+  position:relative; z-index:10;
+  text-align:center;
+}
+.title-line-1, .title-line-2, .title-line-3 {
+  font-family:'Orbitron',monospace;
+  font-weight:900;
+  letter-spacing:8px;
+  text-transform:uppercase;
+  opacity:0;
+  display:block;
+}
+.title-line-1 {
+  font-size:52px;
+  color:#fff;
+  text-shadow: 0 0 40px rgba(255,255,255,0.9), 0 0 80px rgba(0,200,255,0.5);
+  animation: titleSlam 0.1s 0.3s ease-out forwards;
+}
+.title-line-2 {
+  font-size:36px;
+  color:rgba(255,255,255,0.5);
+  letter-spacing:20px;
+  animation: titleSlam 0.1s 0.5s ease-out forwards;
+}
+.title-line-3 {
+  font-size:52px;
+  color:#fff;
+  text-shadow: 0 0 40px rgba(255,255,255,0.9), 0 0 80px rgba(0,100,255,0.5);
+  animation: titleSlam 0.1s 0.7s ease-out forwards;
+}
+@keyframes titleSlam {
+  0%   { opacity:0; transform: scale(2) translateY(-20px); filter:blur(10px); }
+  60%  { opacity:1; transform: scale(0.95); filter:blur(0); }
+  80%  { transform: scale(1.02); }
+  100% { opacity:1; transform: scale(1); }
+}
+.title-shake {
+  animation: shake 0.3s 0.7s ease-out;
+}
+@keyframes shake {
+  0%,100%{ transform:translate(0); }
+  20%    { transform:translate(-5px,3px); }
+  40%    { transform:translate(5px,-3px); }
+  60%    { transform:translate(-3px,2px); }
+  80%    { transform:translate(3px,-2px); }
+}
+.light-burst {
+  position:absolute; inset:0; z-index:3;
+  background: radial-gradient(ellipse at center, rgba(255,255,255,0.9), transparent 60%);
+  animation: burstFade 0.6s ease-out forwards;
+}
+@keyframes burstFade {
+  0%  { opacity:1; }
+  100%{ opacity:0; }
+}
+
+/* ══════════════════════════════
+   SCENE 8 — TOPIC REVEAL
+══════════════════════════════ */
+#s8 {
+  background: #000;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+}
+.hacker-back {
+  position:absolute;
+  bottom:40px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+}
+.h-silhouette {
+  width:80px; height:160px;
+  background: linear-gradient(180deg,#0a0a0a,#000);
+  clip-path: polygon(35% 0%, 65% 0%, 85% 100%, 15% 100%);
+  position:relative;
+}
+.h-head2 {
+  width:50px; height:60px;
+  background:#0a0a0a;
+  border-radius:50% 50% 45% 45%;
+  margin-bottom:-5px;
+}
+.dns-web-bg {
+  position:absolute; inset:0;
+  background: radial-gradient(ellipse at center, rgba(0,100,200,0.15), transparent 65%);
+}
+.topic-text {
+  position:relative; z-index:10;
+  text-align:center;
+  top:-60px;
+}
+.topic-main {
+  font-family:'Orbitron',monospace;
+  font-size:28px;
+  font-weight:700;
+  color:#fff;
+  letter-spacing:3px;
+  opacity:0;
+  animation: fadeIn 0.6s 0.3s ease-out forwards;
+}
+.topic-sub {
+  font-family:'Share Tech Mono',monospace;
+  font-size:16px;
+  color: rgba(0,200,255,0.7);
+  letter-spacing:4px;
+  margin-top:6px;
+  opacity:0;
+  animation: fadeIn 0.6s 0.7s ease-out forwards;
+}
+@keyframes fadeIn {
+  from{ opacity:0; transform:translateY(10px); }
+  to  { opacity:1; transform:translateY(0); }
+}
+
+/* ══════════════════════════════
+   SCENE 9 — FINAL QUESTION
+══════════════════════════════ */
+#s9 { background:#000; flex-direction:column; align-items:center; justify-content:center; }
+.cursor-blink {
+  font-family:'Share Tech Mono',monospace;
+  font-size:18px;
+  color:rgba(255,255,255,0.6);
+  animation: cursorAnim 0.7s steps(1) infinite;
+}
+@keyframes cursorAnim {
+  0%,100%{ opacity:1; }
+  50%    { opacity:0; }
+}
+.final-question {
+  position:absolute;
+  bottom:60px;
+  font-family:'Cinzel',serif;
+  font-size:16px;
+  color:rgba(255,255,255,0.7);
+  letter-spacing:3px;
+  text-align:center;
+  opacity:0;
+  animation: fadeIn 1s 2s ease-out forwards;
+}
+.web-pulse {
+  position:absolute; inset:0;
+  background: radial-gradient(ellipse at center, rgba(201,162,39,0.08), transparent 50%);
+  animation: webPulse9 2s ease-in-out infinite alternate;
+}
+@keyframes webPulse9 {
+  from{ opacity:0.3; }
+  to  { opacity:1; }
+}
+
+/* ══════════════════════════════
+   VOICEOVER + PROGRESS
+══════════════════════════════ */
+.voiceover-bar {
+  position:absolute;
+  bottom:0; left:0; right:0;
+  background: linear-gradient(to top, rgba(0,0,0,0.95), transparent);
+  padding: 30px 40px 16px;
+  z-index:50;
+}
+.voiceover-text {
+  font-family:'Cinzel',serif;
+  font-size:15px;
+  color:rgba(255,255,255,0.85);
+  text-align:center;
+  letter-spacing:2px;
+  min-height:44px;
+  text-shadow:0 1px 6px rgba(0,0,0,0.8);
+  font-style:italic;
+  transition: opacity 0.3s;
+}
+.progress-bar {
+  width:100%;
+  height:2px;
+  background:rgba(255,255,255,0.1);
+  margin-top:10px;
+  border-radius:2px;
+  overflow:hidden;
+}
+.progress-fill {
+  height:100%;
+  background:linear-gradient(90deg,#1e5aff,#00e5ff,#c9a227);
+  width:0%;
+  transition: width 0.1s linear;
+}
+.scene-label {
+  position:absolute;
+  top:14px; left:20px;
+  font-family:'Share Tech Mono',monospace;
+  font-size:10px;
+  color:rgba(0,200,255,0.5);
+  letter-spacing:3px;
+  z-index:50;
+}
+.timer-display {
+  position:absolute;
+  top:14px; right:20px;
+  font-family:'Share Tech Mono',monospace;
+  font-size:10px;
+  color:rgba(255,255,255,0.4);
+  letter-spacing:2px;
+  z-index:50;
+}
+
+/* ── CONTROLS ── */
+#controls {
+  display:flex;
+  gap:14px;
+  margin-top:18px;
+  align-items:center;
+}
+.ctrl-btn {
+  padding:10px 28px;
+  border:1px solid rgba(0,200,255,0.4);
+  background:rgba(0,20,60,0.8);
+  color:#00e5ff;
+  font-family:'Share Tech Mono',monospace;
+  font-size:12px;
+  letter-spacing:3px;
+  cursor:pointer;
+  border-radius:3px;
+  transition:all 0.2s;
+}
+.ctrl-btn:hover {
+  background:rgba(0,100,200,0.4);
+  border-color:#00e5ff;
+  box-shadow:0 0 20px rgba(0,200,255,0.3);
+}
+.ctrl-btn.active {
+  background:rgba(255,45,85,0.2);
+  border-color:#ff2d55;
+  color:#ff2d55;
+}
+#scene-dots {
+  display:flex; gap:8px;
+}
+.sdot {
+  width:8px;height:8px;border-radius:50%;
+  background:rgba(255,255,255,0.15);
+  cursor:pointer;
+  transition:all 0.3s;
+}
+.sdot.active { background:#00e5ff; box-shadow:0 0 8px #00e5ff; }
+
+/* ── GLITCH FRAME ── */
+.glitch-frame {
+  position:absolute; inset:0; z-index:100; pointer-events:none;
+  display:none;
+}
+.glitch-frame.active {
+  display:block;
+  animation: gFrame 0.1s steps(1) infinite;
+}
+@keyframes gFrame {
+  0% { background:transparent; }
+  10%{ background:rgba(255,0,50,0.05); }
+  20%{ background:transparent; }
+  80%{ background:transparent; }
+  90%{ background:rgba(0,200,255,0.03); }
+}
+
+/* ══ SCANLINES ══ */
+.scanlines-overlay {
+  position:absolute; inset:0; z-index:200; pointer-events:none;
+  background: repeating-linear-gradient(
+    to bottom,
+    transparent, transparent 2px,
+    rgba(0,0,0,0.15) 2px, rgba(0,0,0,0.15) 3px
+  );
+}
+
+/* START SCREEN */
+#startScreen {
+  position:absolute; inset:0;
+  background:#000;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  z-index:300;
+  cursor:pointer;
+}
+.start-title {
+  font-family:'Orbitron',monospace;
+  font-size:38px;
+  font-weight:900;
+  color:#fff;
+  letter-spacing:6px;
+  text-align:center;
+  text-shadow:0 0 40px rgba(0,200,255,0.5);
+  line-height:1.2;
+  margin-bottom:10px;
+}
+.start-sub {
+  font-family:'Cinzel',serif;
+  font-size:14px;
+  color:rgba(201,162,39,0.8);
+  letter-spacing:4px;
+  margin-bottom:40px;
+}
+.start-btn {
+  padding:14px 40px;
+  border:1px solid rgba(0,200,255,0.6);
+  background:rgba(0,20,60,0.9);
+  color:#00e5ff;
+  font-family:'Orbitron',monospace;
+  font-size:13px;
+  letter-spacing:4px;
+  cursor:pointer;
+  border-radius:4px;
+  animation: startPulse 2s ease-in-out infinite;
+  transition:all 0.3s;
+}
+.start-btn:hover {
+  background:rgba(0,100,200,0.5);
+  box-shadow:0 0 30px rgba(0,200,255,0.5);
+}
+@keyframes startPulse {
+  0%,100%{ box-shadow:0 0 10px rgba(0,200,255,0.3); }
+  50%    { box-shadow:0 0 30px rgba(0,200,255,0.6); }
+}
+.start-duration {
+  margin-top:20px;
+  font-family:'Share Tech Mono',monospace;
+  font-size:10px;
+  color:rgba(255,255,255,0.3);
+  letter-spacing:4px;
+}
+</style>
+</head>
+<body>
+<div id="stage">
+  <div class="scanlines-overlay"></div>
+  <div class="glitch-frame" id="glitchFrame"></div>
+  <canvas id="particles"></canvas>
+
+  <!-- START SCREEN -->
+  <div id="startScreen">
+    <div class="start-title">THE ILLUSION<br>OF CONNECTIONS</div>
+    <div class="start-sub">⚡ HOW HACKERS ATTACK DNS ⚡</div>
+    <button class="start-btn" onclick="startTrailer()">▶ PLAY TRAILER</button>
+    <div class="start-duration">52 SECONDS · 9 SCENES · DARK CYBER ANIME</div>
+  </div>
+
+  <!-- SCENE LABEL + TIMER -->
+  <div class="scene-label" id="sceneLabel">SCENE 1 / 9</div>
+  <div class="timer-display" id="timerDisplay">0:00</div>
+
+  <!-- ══ SCENE 1 ══ -->
+  <div class="scene" id="s1">
+    <div id="s1-globe"></div>
+    <div id="s1-dot"></div>
+    <div id="s1-noise"></div>
+  </div>
+
+  <!-- ══ SCENE 2 ══ -->
+  <div class="scene" id="s2">
+    <div class="browser-window">
+      <div class="browser-bar">
+        <div class="dot-red"></div>
+        <div class="dot-yellow"></div>
+        <div class="dot-green"></div>
+        <div class="url-bar" id="s2url">🔒 www.yourbank.com</div>
+      </div>
+      <div class="browser-body">
+        <div class="site-logo">🏦 SecureBank</div>
+        <div class="site-form">
+          <input class="site-input" type="text" value="username@email.com" readonly>
